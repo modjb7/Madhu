@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aathiraa Photo Viewer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .image-wrapper a {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #ff6b81;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Photo Display Area -->
+        <div class="image-wrapper" id="imageContainer">
+            <!-- Dynamically populated via JavaScript -->
+        </div>
+
+        <!-- Button Container -->
+        <div class="button-group">
+            <!-- Button 1 -->
+            <button class="btn" id="btn1" onclick="handleButton1()">முழுசா பாக்க click</button>
+            
+            <!-- Button 2 -->
+            <button class="btn hidden" id="btn2" onclick="handleButton2()">இன்னும் கல்ட்டனுமா click</button>
+            
+            <!-- Button 3 (Website Link) -->
+            <a href="https://omg10.com/4/11364819" target="_blank" class="btn hidden" id="btn3">இன்னும் கலட்ட click</a>
+        </div>
+    </div>
+
+    <script>
+        // Array containing your image filenames
+        const photos = ["photo1.jpg", "photo2.jpg", "photo3.jpg"];
+        let currentIndex = 0;
+
+        const imageContainer = document.getElementById("imageContainer");
+        const btn1 = document.getElementById("btn1");
+        const btn2 = document.getElementById("btn2");
+        const btn3 = document.getElementById("btn3");
+
+        function updateView() {
+            if (currentIndex === 0) {
+                // First photo is a link
+                imageContainer.innerHTML = `<a href="https://aathiraa2005.blogspot.com" target="_blank"><img src="${photos[0]}" alt="Photo 1"></a>`;
+                btn1.classList.remove("hidden");
+                btn2.classList.add("hidden");
+                btn3.classList.add("hidden");
+            } else if (currentIndex === 1) {
+                // Second photo with Button 2
+                imageContainer.innerHTML = `<img src="${photos[1]}" alt="Photo 2">`;
+                btn1.classList.add("hidden");
+                btn2.classList.remove("hidden");
+                btn3.classList.add("hidden");
+            } else if (currentIndex === 2) {
+                // Third photo with Button 3 (Website Link)
+                imageContainer.innerHTML = `<img src="${photos[2]}" alt="Photo 3">`;
+                btn1.classList.add("hidden");
+                btn2.classList.add("hidden");
+                btn3.classList.remove("hidden");
+            }
+        }
+
+        // Action for 1st button: Move to photo 2
+        function handleButton1() {
+            currentIndex = 1;
+            updateView();
+        }
+
+        // Action for 2nd button: Move to photo 3
+        function handleButton2() {
+            currentIndex = 2;
+            updateView();
+        }
+
+        // Initialize the page on load
+        updateView();
+    </script>
+
+</body>
+</html>
